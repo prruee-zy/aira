@@ -1,55 +1,142 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>One Last Little Note</title>
-    <link rel="stylesheet" href="style.css">
+    <title>One Last Little Note ♡</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 15px;
+            background: #e9e4d8;
+            font-family: Georgia, serif;
+            color: #66574e;
+        }
+
+        .paper {
+            position: relative;
+            width: 100%;
+            max-width: 430px;
+            padding: 55px 27px 45px;
+            background: #fffaf0;
+            border: 1px solid #e6d9c5;
+            box-shadow: 8px 10px 25px rgba(80, 65, 50, 0.16);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .ribbon {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 75px;
+            height: 28px;
+            background: #dba6a6;
+            clip-path: polygon(0 0, 100% 0, 85% 100%, 50% 75%, 15% 100%);
+        }
+
+        .flower {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 27px;
+            line-height: 1.4;
+            font-weight: normal;
+            color: #b77e82;
+            margin-bottom: 25px;
+        }
+
+        .message {
+            font-size: 15px;
+            line-height: 1.9;
+            text-align: center;
+        }
+
+        .message p {
+            margin-bottom: 20px;
+        }
+
+        .ending {
+            margin-top: 30px;
+            color: #b77e82;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .decoration {
+            margin-top: 30px;
+            color: #8b9b7d;
+            font-size: 20px;
+            letter-spacing: 8px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 25px;
+            border-radius: 25px;
+            background: #dba6a6;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .back:active {
+            transform: scale(0.96);
+        }
+    </style>
 </head>
+
 <body>
 
-    <main class="closing-card">
-
+    <div class="paper">
         <div class="ribbon"></div>
 
         <div class="flower">🌷</div>
 
         <h1>And This Is Not The End...</h1>
 
-        <div class="closing-message">
+      <div class="message">
+    <p>
+        Thank you for being part of my little world.
+    </p>
 
-            <p>
-                Thank you for being part of my little world.
-            </p>
+    <p>
+        Semoga kita masih punya banyak cerita untuk dikenang,
+        banyak hal random untuk ditertawakan,
+        dan banyak waktu untuk dihabiskan bersama.
+    </p>
 
-            <p>
-                Semoga kita masih punya banyak cerita untuk dikenang,
-                banyak hal random untuk ditertawakan,
-                dan banyak waktu untuk dihabiskan bersama.
-            </p>
+    <p>
+        Dann makasihh udah mau menerima web kecil
+        yang aku buat ini yaa. Hope you like it!
+    </p>
 
-            <p>
-                Dann makasihh udah mau menerima web kecil
-                yang aku buat ini yaa. Hope you like it!
-            </p>
-
-            <p>
-                Happy 14th birthday once again!!
-            </p>
-
+    <p>
+        Happy 14th birthday once again!!
+    </p>
+</div>
+      
+        <div class="decoration">
+            ✿ ♡ ✿
         </div>
 
-        <div class="closing-signature">
-            Always your bestfriend ♡
-        </div>
-
-        <div class="little-decoration">✿ ♡ ✿</div>
-
-        <a href="index.html" class="main-button">
+        <a href="index.html" class="back">
             Back to the Beginning ♡
         </a>
-
-    </main>
+    </>
 
 </body>
 </html>
