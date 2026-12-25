@@ -1,52 +1,190 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Little Letter for Airaa</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Letter for Aira ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 16px;
+  background: #f3e9d9;
+  background-image: radial-gradient(#d9c7ae 0.7px, transparent 0.7px);
+  background-size: 9px 9px;
+  font-family: Georgia, serif;
+  color: #715b50;
+}
+
+h1 {
+  color: #ad7885;
+  font-size: 25px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 13px;
+  font-style: italic;
+  margin-bottom: 35px;
+}
+
+.envelope {
+  position: relative;
+  width: min(330px, 90vw);
+  height: 220px;
+  background: #dba9b2;
+  border-radius: 5px;
+  box-shadow: 0 12px 25px #876b5933;
+  cursor: pointer;
+  perspective: 900px;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #e8bdc3;
+  clip-path: polygon(0 0, 50% 60%, 100% 0);
+  z-index: 4;
+  transform-origin: top;
+  transition: transform .8s ease;
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #c88f9d;
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  z-index: 3;
+}
+
+.letter {
+  position: absolute;
+  left: 5%;
+  top: 8%;
+  width: 90%;
+  height: 84%;
+  padding: 18px 16px;
+  background: #fffaf0;
+  box-shadow: 0 3px 10px #6b504322;
+  z-index: 2;
+  overflow-y: auto;
+  opacity: 0;
+  transition: transform .9s ease, opacity .6s ease;
+}
+
+.letter h2 {
+  color: #b47786;
+  font-size: 19px;
+  margin-top: 0;
+}
+
+.letter p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.letter .sign {
+  text-align: right;
+  color: #a46e7c;
+  font-style: italic;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .letter {
+  transform: translateY(-145px);
+  opacity: 1;
+  z-index: 5;
+  height: 330px;
+}
+
+.hint {
+  margin-top: 30px;
+  color: #a47e83;
+  font-size: 12px;
+}
+
+button {
+  margin-top: 25px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 25px;
+  background: #bd8996;
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  cursor: pointer;
+}
+</style>
 </head>
+
 <body>
 
-    <main class="letter-card">
+<h1>A Little Letter for You ♡</h1>
+<div class="subtitle">a letter from your bestfriend</div>
 
-        <div class="flower">💌</div>
+<div class="envelope" id="envelope">
+  <div class="letter">
+    <h2>Dear Aira,</h2>
 
-        <h1>A Little Letter For You</h1>
+    <p>
+      Aku tahu ini mungkin bukan hadiah yang benar-benar spesial.
+      Aku sendiri belum bisa memberikan kamu hadiah berupa sesuatu
+      yang fisik. Tapi aku ingin kamu tahu satu hal:
+    </p>
 
-        <div class="letter-content">
-            <p>Dear Aira,</p>
+    <p>
+      Aku ingin kamu selalu mengingat memori dan kenangan yang
+      telah kita lalui bersama. Baik senang maupun susahnya,
+      sedih maupun bahagianya, dan segala hal kecil lainnya.
+    </p>
 
-            <p>
-                Aku tahu ini mungkin bukan hadiah yang benar-benar
-                spesial. Aku sendiri belum bisa memberikan kamu
-                hadiah berupa sesuatu yang fisik. Tapi aku ingin
-                kamu tahu satu hal:
-            </p>
+    <p>
+      Aku berharap kamu suka dengan hadiah kecil yang aku
+      berikan ini. (｡-ω-)
+    </p>
 
-            <p>
-                Aku ingin kamu selalu mengingat memori dan kenangan
-                yang telah kita lalui bersama. Baik senang maupun
-                susahnya, sedih maupun bahagianya, dan segala hal
-                kecil lainnya.
-            </p>
+    <p class="sign">
+      With love,<br>
+      Your bestfriend ♡
+    </p>
+  </div>
+</div>
 
-            <p>
-                Aku berharap kamu suka dengan hadiah kecil yang
-                aku berikan ini. (｡-ω-)
-            </p>
+<div class="hint" id="hint">tap the envelope to open ♡</div>
 
-            <p class="letter-signature">
-                With love,<br>
-                Your bestfriend ♡
-            </p>
-        </div>
+<button onclick="location.href='memories.html'">
+  Open Our Memories →
+</button>
 
-        <a href="memories.html" class="main-button">
-            Open Our Memories ♡
-        </a>
+<script>
+const envelope = document.getElementById("envelope");
+const hint = document.getElementById("hint");
 
-    </main>
+envelope.addEventListener("click", function() {
+  envelope.classList.toggle("open");
+
+  hint.textContent = envelope.classList.contains("open")
+    ? "a little letter just for you ♡"
+    : "tap the envelope to open ♡";
+});
+</script>
 
 </body>
 </html>
