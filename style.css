@@ -1,0 +1,262 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 25px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #e9e4d8;
+    color: #66574e;
+    font-family: Georgia, serif;
+}
+
+.birthday-card,
+.letter-card,
+.closing-card {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    padding: 45px 27px;
+    background: #fffaf0;
+    border: 1px solid #e6d9c5;
+    box-shadow: 8px 10px 25px rgba(80, 65, 50, 0.16);
+    text-align: center;
+}
+
+.flower {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.small-heading {
+    color: #8b9b7d;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h1 {
+    color: #b77e82;
+    font-size: 27px;
+    line-height: 1.4;
+    font-weight: normal;
+}
+
+.birthday-message,
+.letter-content,
+.closing-message {
+    font-size: 14px;
+    line-height: 1.9;
+    text-align: center;
+}
+
+.birthday-message p,
+.letter-content p,
+.closing-message p {
+    margin-bottom: 19px;
+}
+
+.main-button {
+    display: inline-block;
+    margin: 12px 4px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 25px;
+    background: #dba6a6;
+    color: white;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.main-button:active {
+    transform: scale(0.96);
+}
+
+.little-decoration {
+    margin-top: 25px;
+    color: #8b9b7d;
+    letter-spacing: 8px;
+    font-size: 20px;
+}
+
+/* LETTER */
+
+.letter-card {
+    background: #fffaf0;
+    padding-top: 50px;
+}
+
+.letter-content {
+    text-align: left;
+    margin-top: 25px;
+}
+
+.letter-signature {
+    color: #b77e82;
+    font-style: italic;
+    text-align: right;
+    margin-top: 30px;
+}
+
+/* CLOSING */
+
+.closing-card {
+    overflow: hidden;
+    padding-top: 55px;
+}
+
+.ribbon {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 75px;
+    height: 28px;
+    background: #dba6a6;
+    clip-path: polygon(
+        0 0, 100% 0, 85% 100%, 50% 75%, 15% 100%
+    );
+}
+
+.closing-signature {
+    margin-top: 30px;
+    color: #b77e82;
+    font-style: italic;
+}
+
+/* MEMORIES */
+
+.memory-container {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.memory-title {
+    color: #b77e82;
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+.book {
+    position: relative;
+    width: 100%;
+    height: 590px;
+    perspective: 1500px;
+    transform-style: preserve-3d;
+}
+
+.book-page {
+    position: absolute;
+    inset: 0;
+    padding: 20px 15px;
+    background: #fffaf0;
+    border: 1px solid #e6d9c5;
+    box-shadow: 6px 8px 20px rgba(80, 65, 50, 0.15);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform-origin: left center;
+    transition: transform 0.9s ease;
+}
+
+.book-page h2 {
+    color: #b77e82;
+    font-size: 21px;
+    font-weight: normal;
+    margin: 8px 0 20px;
+}
+
+.front {
+    transform: rotateY(0deg);
+    z-index: 2;
+}
+
+.back {
+    transform: rotateY(180deg);
+    z-index: 1;
+}
+
+.book.flipped .front {
+    transform: rotateY(-180deg);
+}
+
+.book.flipped .back {
+    transform: rotateY(0deg);
+    z-index: 3;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    justify-items: center;
+    align-items: start;
+}
+
+.polaroid {
+    width: 100%;
+    max-width: 165px;
+    margin: 0;
+    padding: 7px 7px 12px;
+    background: white;
+    box-shadow: 2px 4px 10px rgba(60, 50, 40, 0.16);
+    transform: rotate(-2deg);
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.polaroid img {
+    display: block;
+    width: 100%;
+    height: 125px;
+    object-fit: cover;
+}
+
+.polaroid figcaption {
+    padding-top: 7px;
+    font-size: 11px;
+    color: #8a7770;
+}
+
+.memory-caption {
+    margin-top: 20px;
+    font-size: 11px;
+    line-height: 1.65;
+    text-align: center;
+}
+
+.memory-caption p {
+    margin: 7px 0;
+}
+
+.memory-controls {
+    margin-top: 20px;
+}
+
+/* MOBILE */
+
+@media (max-width: 380px) {
+    .book {
+        height: 620px;
+    }
+
+    .book-page {
+        padding: 15px 10px;
+    }
+
+    .polaroid img {
+        height: 110px;
+    }
+
+    .memory-caption {
+        font-size: 10px;
+    }
+}
