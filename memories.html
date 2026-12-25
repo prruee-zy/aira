@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Little Memories</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="memory-container">
+
+        <h1 class="memory-title">Our Little Memories ♡</h1>
+
+        <div class="book" id="book">
+
+            <!-- HALAMAN PERTAMA -->
+            <section class="book-page front" id="frontPage">
+
+                <h2>Just The Two of Us</h2>
+
+                <div class="photo-grid">
+
+                    <figure class="polaroid">
+                        <img src="https://cdn.nekohime.site/file/j4rm3ybx.jpg"
+                             alt="Memory 1">
+                    </figure>
+
+                    <figure class="polaroid">
+                        <img src="https://cdn.nekohime.site/file/yvgipde5.webp"
+                             alt="Memory 2">
+                    </figure>
+
+                    <figure class="polaroid">
+                        <img src="https://cdn.nekohime.site/file/dqnoh8qq.webp"
+                             alt="Memory 3">
+                    </figure>
+
+                </div>
+
+                <p class="memory-caption">
+                    Foto-foto kita pas kelas 7 random banget jir,
+                    tapi lucu juga.
+
+                    Waktu itu pipi kita pada gembull, tapi sayang ya
+                    di kelas 8 ini kita udah jarang foto karna aku
+                    anti kamera pls. . . T^T
+                </p>
+
+            </section>
+
+            <!-- HALAMAN KEDUA -->
+            <section class="book-page back" id="backPage">
+
+                <h2>Little Random Moments</h2>
+
+                <div class="photo-grid">
+
+                    <figure class="polaroid">
+                        <img src="https://cdn.nekohime.site/file/fy4yc7l2.jpg"
+                             alt="Tsuki">
+                        <figcaption>Tsuki ♡</figcaption>
+                    </figure>
+
+                    <figure class="polaroid">
+                        <img src="https://cdn.nekohime.site/file/gauy9uc3.jpg"
+                             alt="Brookhaven">
+                        <figcaption>Brookhaven ♡</figcaption>
+                    </figure>
+
+                    <figure class="polaroid">
+                        <img src="https://cdn.nekohime.site/file/88kvu5qx.jpg"
+                             alt="Blackky">
+                        <figcaption>Blackky ♡</figcaption>
+                    </figure>
+
+                </div>
+
+                <div class="memory-caption">
+                    <p>
+                        WKWKWK KEINGET BANGET, itu pertama kali
+                        aku gambarin kamu Tsuki, walau gasuka sama
+                        tangannya gara-gara looks-nya kek weird gitu
+                        (｡-ω-)
+                    </p>
+
+                    <p>
+                        Dulu kita sering mabar roblox di map
+                        brookhaven, ngakak banget ngelakuin hal
+                        random di sana 😭😭😭
+                    </p>
+
+                    <p>
+                        BLACKKYY. . . aku kangen bgt plis sama dia,
+                        terakhir kita ketemu pas bulan februari.
+                        sekarang dia udah gaada lagi, kira kira dia
+                        kemana ya?
+                    </p>
+                </div>
+
+            </section>
+
+        </div>
+
+        <div class="memory-controls">
+            <button id="flipButton" class="main-button">
+                Balik Halaman →
+            </button>
+
+            <button onclick="location.href='closing.html'"
+                    class="main-button">
+                Kembali ♡
+            </button>
+        </div>
+
+    </main>
+
+    <script>
+        const book = document.getElementById("book");
+        const flipButton = document.getElementById("flipButton");
+
+        flipButton.addEventListener("click", function() {
+            book.classList.toggle("flipped");
+
+            if (book.classList.contains("flipped")) {
+                flipButton.textContent = "← Halaman Sebelumnya";
+            } else {
+                flipButton.textContent = "Balik Halaman →";
+            }
+        });
+    </script>
+
+</body>
+</html>
