@@ -1,135 +1,336 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Little Memories</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Little Memories ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #f3e9d9;
+  background-image: radial-gradient(#d9c7ae 0.7px, transparent 0.7px);
+  background-size: 9px 9px;
+  font-family: Georgia, serif;
+  color: #665348;
+}
+
+h1 {
+  color: #a66f7e;
+  font-size: 25px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 13px;
+  font-style: italic;
+  margin-bottom: 28px;
+}
+
+.book {
+  width: min(100%, 650px);
+  height: 550px;
+  position: relative;
+  perspective: 1800px;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  padding: 22px 18px;
+  background: #fffaf0;
+  border: 1px solid #dfcdb7;
+  border-radius: 5px 15px 15px 5px;
+  box-shadow: 0 12px 28px #8b705033;
+  overflow-y: auto;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition: transform 0.9s ease;
+}
+
+.page.front {
+  z-index: 2;
+}
+
+.page.back {
+  z-index: 1;
+  transform: rotateY(180deg);
+}
+
+.book.flipped .page.front {
+  transform: rotateY(-180deg);
+}
+
+.book.flipped .page.back {
+  transform: rotateY(0deg);
+}
+
+.page h2 {
+  text-align: center;
+  color: #b47786;
+  font-size: 21px;
+  margin: 5px 0 20px;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.photo {
+  background: white;
+  padding: 6px 6px 10px;
+  box-shadow: 0 3px 9px #8b705033;
+  transform: rotate(-2deg);
+}
+
+.photo:nth-child(2) {
+  transform: rotate(2deg);
+  margin-top: 12px;
+}
+
+.photo:nth-child(3) {
+  transform: rotate(-1deg);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.photo-caption {
+  font-size: 10px;
+  text-align: center;
+  margin-top: 6px;
+}
+
+.caption {
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 22px;
+  padding: 13px;
+  background: #f8eee9;
+  border-left: 3px solid #d8a6b1;
+  border-radius: 4px;
+}
+
+.page-number {
+  text-align: center;
+  font-size: 11px;
+  margin-top: 18px;
+  color: #a78c7c;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+button {
+  border: none;
+  border-radius: 25px;
+  padding: 12px 20px;
+  background: #bd8996;
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+@media (max-width: 420px) {
+  .book {
+    height: 560px;
+  }
+
+  .page {
+    padding: 18px 12px;
+  }
+
+  .photos {
+    gap: 6px;
+  }
+
+  .photo {
+    padding: 4px 4px 8px;
+  }
+
+  .caption {
+    font-size: 11px;
+  }
+}
+</style>
 </head>
+
 <body>
 
-    <main class="memory-container">
+<h1>Our Little Memories ♡</h1>
+<div class="subtitle">a little book filled with us</div>
 
-        <h1 class="memory-title">Our Little Memories ♡</h1>
+<div class="book" id="book">
 
-        <div class="book" id="book">
+  <!-- HALAMAN PERTAMA -->
+  <section class="page front">
 
-            <!-- HALAMAN PERTAMA -->
-            <section class="book-page front" id="frontPage">
+    <h2>Just The Two of Us</h2>
 
-                <h2>Just The Two of Us</h2>
+    <div class="photos">
 
-                <div class="photo-grid">
+      <div class="photo">
+        <img
+          src="https://cdn.nekohime.site/file/j4rm3ybx.jpg"
+          alt="Memory 1">
+      </div>
 
-                    <figure class="polaroid">
-                        <img src="https://cdn.nekohime.site/file/j4rm3ybx.jpg"
-                             alt="Memory 1">
-                    </figure>
+      <div class="photo">
+        <img
+          src="https://cdn.nekohime.site/file/yvgipde5.webp"
+          alt="Memory 2">
+      </div>
 
-                    <figure class="polaroid">
-                        <img src="https://cdn.nekohime.site/file/yvgipde5.webp"
-                             alt="Memory 2">
-                    </figure>
+      <div class="photo">
+        <img
+          src="https://cdn.nekohime.site/file/dqnoh8qq.webp"
+          alt="Memory 3">
+      </div>
 
-                    <figure class="polaroid">
-                        <img src="https://cdn.nekohime.site/file/dqnoh8qq.webp"
-                             alt="Memory 3">
-                    </figure>
+    </div>
 
-                </div>
+    <div class="caption">
+      Foto-foto kita pas kelas 7 random banget jir,
+      tapi lucu juga.
 
-                <p class="memory-caption">
-                    Foto-foto kita pas kelas 7 random banget jir,
-                    tapi lucu juga.
+      <br><br>
 
-                    Waktu itu pipi kita pada gembull, tapi sayang ya
-                    di kelas 8 ini kita udah jarang foto karna aku
-                    anti kamera pls. . . T^T
-                </p>
+      Waktu itu pipi kita pada gembull, tapi sayang ya
+      di kelas 8 ini kita udah jarang foto karna aku
+      anti kamera pls. . . T^T
+    </div>
 
-            </section>
+    <div class="page-number">
+      01 · our moments ♡
+    </div>
 
-            <!-- HALAMAN KEDUA -->
-            <section class="book-page back" id="backPage">
+  </section>
 
-                <h2>Little Random Moments</h2>
 
-                <div class="photo-grid">
+  <!-- HALAMAN KEDUA -->
+  <section class="page back">
 
-                    <figure class="polaroid">
-                        <img src="https://cdn.nekohime.site/file/fy4yc7l2.jpg"
-                             alt="Tsuki">
-                        <figcaption>Tsuki ♡</figcaption>
-                    </figure>
+    <h2>Little Random Moments</h2>
 
-                    <figure class="polaroid">
-                        <img src="https://cdn.nekohime.site/file/gauy9uc3.jpg"
-                             alt="Brookhaven">
-                        <figcaption>Brookhaven ♡</figcaption>
-                    </figure>
+    <div class="photos">
 
-                    <figure class="polaroid">
-                        <img src="https://cdn.nekohime.site/file/88kvu5qx.jpg"
-                             alt="Blackky">
-                        <figcaption>Blackky ♡</figcaption>
-                    </figure>
+      <div class="photo">
+        <img
+          src="https://cdn.nekohime.site/file/fy4yc7l2.jpg"
+          alt="Tsuki drawing">
+        <div class="photo-caption">Tsuki ♡</div>
+      </div>
 
-                </div>
+      <div class="photo">
+        <img
+          src="https://cdn.nekohime.site/file/gauy9uc3.jpg"
+          alt="Brookhaven">
+        <div class="photo-caption">Roblox days</div>
+      </div>
 
-                <div class="memory-caption">
-                    <p>
-                        WKWKWK KEINGET BANGET, itu pertama kali
-                        aku gambarin kamu Tsuki, walau gasuka sama
-                        tangannya gara-gara looks-nya kek weird gitu
-                        (｡-ω-)
-                    </p>
+      <div class="photo">
+        <img
+          src="https://cdn.nekohime.site/file/88kvu5qx.jpg"
+          alt="Blackky">
+        <div class="photo-caption">Blackky ♡</div>
+      </div>
 
-                    <p>
-                        Dulu kita sering mabar roblox di map
-                        brookhaven, ngakak banget ngelakuin hal
-                        random di sana 😭😭😭
-                    </p>
+    </div>
 
-                    <p>
-                        BLACKKYY. . . aku kangen bgt plis sama dia,
-                        terakhir kita ketemu pas bulan februari.
-                        sekarang dia udah gaada lagi, kira kira dia
-                        kemana ya?
-                    </p>
-                </div>
+    <div class="caption">
 
-            </section>
+      <b>Tsuki:</b><br>
 
-        </div>
+      WKWKWK KEINGET BANGET, itu pertama kali aku
+      gambarin kamu Tsuki, walau gasuka sama tangannya
+      gara-gara looks-nya kek weird gitu (｡-ω-)
 
-        <div class="memory-controls">
-            <button id="flipButton" class="main-button">
-                Balik Halaman →
-            </button>
+      <br><br>
 
-            <button onclick="location.href='closing.html'"
-                    class="main-button">
-                Kembali ♡
-            </button>
-        </div>
+      <b>Brookhaven:</b><br>
 
-    </main>
+      Dulu kita sering mabar roblox di map brookhaven,
+      ngakak banget ngelakuin hal random di sana 😭😭😭
 
-    <script>
-        const book = document.getElementById("book");
-        const flipButton = document.getElementById("flipButton");
+      <br><br>
 
-        flipButton.addEventListener("click", function() {
-            book.classList.toggle("flipped");
+      <b>Blackky:</b><br>
 
-            if (book.classList.contains("flipped")) {
-                flipButton.textContent = "← Halaman Sebelumnya";
-            } else {
-                flipButton.textContent = "Balik Halaman →";
-            }
-        });
-    </script>
+      BLACKKYY. . . aku kangen bgt plis sama dia,
+      terakhir kita ketemu pas bulan februari.
+      sekarang dia udah gaada lagi, kira kira dia
+      kemana ya?
+
+    </div>
+
+    <div class="page-number">
+      02 · little memories ♡
+    </div>
+
+  </section>
+
+</div>
+
+
+<div class="controls">
+
+  <button id="flipButton">
+    Balik Halaman →
+  </button>
+
+  <button onclick="location.href='closing.html'">
+    Kembali ♡
+  </button>
+
+</div>
+
+
+<script>
+
+const book = document.getElementById("book");
+const flipButton = document.getElementById("flipButton");
+
+flipButton.addEventListener("click", function() {
+
+  book.classList.toggle("flipped");
+
+  flipButton.textContent =
+    book.classList.contains("flipped")
+      ? "← Halaman Sebelumnya"
+      : "Balik Halaman →";
+
+});
+
+</script>
 
 </body>
 </html>
